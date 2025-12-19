@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANUAL DE VENTAS "NO-CODE" | BASE 64 & AXIS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Montserrat:wght@300;400;600;800&family=Share+Tech+Mono&family=Teko:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           ESTÉTICA DARK TECH (Misma Identidad Visual)
+           ========================================= */
+        :root {
+            /* BASE 64 */
+            --b64-bg: #0a0a0a;
+            --b64-blue: #0078D4;      
+            --b64-purple: #982575;    
+            --b64-yellow: #F2C811;    
+            
+            /* AXIS */
+            --axis-bg: #050505;
+            --axis-teal: #00e5ff;     
+            
+            --text-main: #e0e0e0;
+            --text-muted: #9ca3af;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background-color: #000; color: var(--text-main); overflow-x: hidden; }
+        
+        /* Navegación Flotante */
+        .nav-bar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(0,0,0,0.95); border-bottom: 1px solid #333;
+            display: flex; justify-content: center; padding: 15px; gap: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+        }
+        .nav-btn {
+            padding: 10px 25px; text-decoration: none; font-family: 'Orbitron'; font-weight: bold; font-size: 14px;
+            border: 1px solid #444; border-radius: 4px; transition: 0.3s; text-transform: uppercase;
+        }
+        .btn-b64 { color: #fff; border-color: var(--b64-purple); }
+        .btn-b64:hover { background: var(--b64-purple); }
+        .btn-axis { color: #fff; border-color: var(--axis-teal); }
+        .btn-axis:hover { background: var(--axis-teal); color: #000; }
+
+        .brand-section { padding: 100px 20px; min-height: 100vh; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; text-transform: uppercase; margin-top: 0; }
+        .mono { font-family: 'Share Tech Mono', monospace; }
+        
+        /* Cajas de Conceptos */
+        .concept-card {
+            background: rgba(255,255,255,0.03); border: 1px solid #333; padding: 25px; border-radius: 8px; margin-bottom: 20px;
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .concept-card:hover { border-color: #666; transform: translateX(5px); }
+        .concept-title { font-family: 'Teko'; font-size: 28px; margin-bottom: 5px; color: #fff; }
+        
+        /* El "Traductor" para Vendedores */
+        .translator-box {
+            background: rgba(0,0,0,0.5); border-left: 4px solid #fff; padding: 15px; margin-top: 15px;
+            font-size: 14px; color: #ccc;
+        }
+        .client-says { color: #ff5555; font-weight: bold; display: block; margin-bottom: 5px; }
+        .you-offer { color: #00ff00; font-weight: bold; display: block; margin-top: 5px; }
+
+        /* Scripts de Venta (Lo que deben decir) */
+        .script-bubble {
+            background: linear-gradient(90deg, #1a1a2e, #16213e); padding: 15px; border-radius: 0 15px 15px 15px;
+            font-style: italic; color: #fff; margin-top: 10px; border: 1px dashed #555; position: relative;
+        }
+        .script-bubble::before { content: "\f075"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: -25px; top: 0; color: #555; }
+
+        /* Separador de Marcas */
+        .brand-divider { height: 120px; display: flex; align-items: center; justify-content: center; background: #080808; border-top: 1px solid #222; border-bottom: 1px solid #222; }
+        .divider-label { background: #111; padding: 10px 40px; border: 1px solid #444; font-family: 'Share Tech Mono'; letter-spacing: 2px; }
+
+        /* Colores Específicos */
+        .txt-b64 { color: var(--b64-purple); }
+        .txt-axis { color: var(--axis-teal); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-bar { flex-direction: column; padding: 10px; gap: 10px; }
+            .nav-btn { text-align: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <a href="#intro" class="nav-btn" style="border-color:#fff; color:#fff;">🏠 INICIO</a>
+        <a href="#base64" class="nav-btn btn-b64">👥 VENDER PERSONAL (BASE 64)</a>
+        <a href="#axis" class="nav-btn btn-axis">⚡ VENDER SOLUCIONES (AXIS)</a>
+    </div>
+
+    <section id="intro" class="brand-section" style="text-align: center; display: flex; align-items: center; justify-content: center; min-height: 60vh;">
+        <div class="container">
+            <h1 style="font-size: 50px; margin-bottom: 20px;">GUÍA COMERCIAL<br><span style="color: var(--text-muted); font-size: 30px;">PARA NO TÉCNICOS</span></h1>
+            <p style="font-size: 18px; max-width: 700px; margin: 0 auto; color: #aaa;">
+                No necesitas saber programar para vender esto.<br>
+                Solo necesitas entender <strong>qué dolor solucionamos</strong>.
+            </p>
+            <div style="margin-top: 40px; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                <div>
+                    <h3 class="txt-b64">BASE 64</h3>
+                    <p class="mono" style="font-size: 14px;">"Alquilamos Expertos"</p>
+                </div>
+                <div style="height: 50px; width: 1px; background: #333;"></div>
+                <div>
+                    <h3 class="txt-axis">AXIS</h3>
+                    <p class="mono" style="font-size: 14px;">"Construimos Apps Rápidas"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="base64" class="brand-section" style="background: radial-gradient(circle at top right, rgba(152, 37, 117, 0.1), transparent 60%);">
+        <div class="container">
+            <div style="border-left: 5px solid var(--b64-purple); padding-left: 20px; margin-bottom: 50px;">
+                <h2 style="font-size: 40px; margin: 0;">BASE 64</h2>
+                <p class="mono txt-b64">SERVICIOS DE STAFFING TI</p>
+            </div>
+
+            <div style="background: rgba(152, 37, 117, 0.1); padding: 20px; border-radius: 8px; border: 1px solid var(--b64-purple); margin-bottom: 40px;">
+                <h3 style="margin-bottom: 10px;"><i class="fa-solid fa-lightbulb"></i> LA ANALOGÍA DEL RESTAURANTE</h3>
+                <p style="font-size: 14px; line-height: 1.6;">
+                    Imagina que el cliente es dueño de un restaurante (su empresa) y tiene una cena gigante esta noche (un proyecto urgente), pero le faltan cocineros.
+                    <br><br>
+                    <strong>BASE 64 le presta los cocineros expertos.</strong> Ellos entran, cocinan delicioso y, si el cliente quiere, se van cuando termina la cena. El cliente no se preocupa por pagarles el seguro médico ni el uniforme; nosotros hacemos eso.
+                </p>
+            </div>
+
+            <h3 style="color: #fff; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 30px;">1. ¿QUÉ VENDEMOS AQUÍ? (LOS 3 MODELOS)</h3>
+
+            <div class="concept-card">
+                <div class="concept-title" style="color: var(--b64-blue);">A. Staff Augmentation ("Préstame uno")</div>
+                <p>El cliente dirige, nosotros ponemos la persona. Es como un alquiler temporal.</p>
+                
+                <div class="translator-box">
+                    <span class="client-says"><i class="fa-solid fa-comment-dots"></i> CLIENTE DICE:</span> "Estoy hasta el cuello de trabajo, mi equipo no se da abasto y tengo una entrega en 2 semanas."
+                    <span class="you-offer"><i class="fa-solid fa-check"></i> TÚ DICES:</span> "Te puedo asignar un desarrollador Senior mañana mismo para que saque ese trabajo adelante bajo tu supervisión."
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-title" style="color: var(--b64-purple);">B. Squads ("Dame el equipo completo")</div>
+                <p>El cliente solo pide el resultado. Nosotros ponemos al Jefe de Cocina (Líder), los cocineros (Devs) y el que prueba la comida (QA).</p>
+                
+                <div class="translator-box">
+                    <span class="client-says"><i class="fa-solid fa-comment-dots"></i> CLIENTE DICE:</span> "Necesito crear este producto pero no tengo área de sistemas, o están ocupados en otra cosa."
+                    <span class="you-offer"><i class="fa-solid fa-check"></i> TÚ DICES:</span> "No te preocupes. Te pongo una célula autónoma (Squad). Ellos se gestionan solos y te entregan el producto listo."
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-title" style="color: var(--b64-yellow);">C. Headhunting ("Consígueme uno fijo")</div>
+                <p>Nosotros buscamos al empleado perfecto para que el cliente lo contrate para siempre.</p>
+                
+                <div class="translator-box">
+                    <span class="client-says"><i class="fa-solid fa-comment-dots"></i> CLIENTE DICE:</span> "Quiero contratar a alguien interno, pero me llegan 500 CVs malos y pierdo tiempo entrevistando."
+                    <span class="you-offer"><i class="fa-solid fa-check"></i> TÚ DICES:</span> "Déjalo en nuestras manos. Nosotros los filtramos técnicamente y te presento solo a los 3 finalistas que sí saben."
+                </div>
+            </div>
+
+            <h3 style="color: #fff; border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 50px; margin-bottom: 30px;">2. TRADUCTOR DE PERFILES (PARA NO TÉCNICOS)</h3>
+            [cite_start]<p style="font-size: 14px; color: #aaa; margin-bottom: 20px;">Cuando escuches estas palabras, ofrece estos perfiles[cite: 1]:</p>
+
+            <table class="comparison-table">
+                <tr>
+                    <th style="width: 30%;">SI ESCUCHAS...</th>
+                    <th>NECESITAN UN...</th>
+                    <th>¿CÓMO LO VENDES?</th>
+                </tr>
+                <tr>
+                    <td>"Necesito una App", "Formularios", "Celular"</td>
+                    <td class="txt-b64">Power Apps Developer</td>
+                    <td>"Es el arquitecto que construye las pantallas que usará tu gente."</td>
+                </tr>
+                <tr>
+                    <td>"Tareas repetitivas", "Copiar y pegar", "Mandar correos manuales"</td>
+                    <td style="color: var(--b64-blue);">Power Automate Engineer</td>
+                    <td>"Es el experto que crea robots invisibles para hacer el trabajo aburrido."</td>
+                </tr>
+                <tr>
+                    <td>"Reportes", "Gráficos", "KPIs", "No veo mis números"</td>
+                    <td style="color: var(--b64-yellow);">Power BI Analyst</td>
+                    <td>"Es quien convierte tus Excel gigantes en tableros visuales fáciles de leer."</td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 40px; background: #111; padding: 20px; border-radius: 8px;">
+                <h4 style="color: #fff;"><i class="fa-solid fa-shield-halved"></i> MANEJO DE OBJECIONES</h4>
+                
+                <div style="margin-bottom: 15px;">
+                    <p style="color: #ff5555; font-weight: bold; font-size: 14px;">CLIENTE: "Es muy caro contratar una agencia, prefiero buscarlo yo en LinkedIn."</p>
+                    <div class="script-bubble">
+                        "Entiendo. Pero, ¿cuánto te cuesta tener la silla vacía 2 meses mientras buscas? ¿Y si contratas y renuncia al mes? Con nosotros tienes a alguien en 5 días y si no funciona, te lo cambio gratis al día siguiente. <strong>Pagas por velocidad y garantía.</strong>"
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="brand-divider">
+        <span class="divider-label">CAMBIO DE CHIP // DE PERSONAS A SOFTWARE</span>
+    </div>
+
+    <section id="axis" class="brand-section" style="background: radial-gradient(circle at top left, rgba(0, 229, 255, 0.1), transparent 60%);">
+        <div class="container">
+            <div style="border-left: 5px solid var(--axis-teal); padding-left: 20px; margin-bottom: 50px;">
+                <h2 style="font-size: 40px; margin: 0;">AXIS</h2>
+                <p class="mono txt-axis">FÁBRICA DE SOFTWARE "LOW-CODE"</p>
+            </div>
+
+            <div style="background: rgba(0, 229, 255, 0.05); padding: 20px; border-radius: 8px; border: 1px solid var(--axis-teal); margin-bottom: 40px;">
+                <h3 style="margin-bottom: 10px;"><i class="fa-solid fa-lightbulb"></i> LA ANALOGÍA DEL LEGO</h3>
+                <p style="font-size: 14px; line-height: 1.6;">
+                    El desarrollo de software tradicional es como construir una casa poniendo ladrillo por ladrillo y mezclando cemento (Lento, caro, necesitas arquitectos expertos).
+                    <br><br>
+                    [cite_start]<strong>AXIS usa tecnología "Low-Code" (Microsoft Power Platform).</strong> Es como construir con piezas de LEGO prefabricadas. Las piezas ya existen, son seguras y encajan perfecto. Nosotros solo armamos el castillo que el cliente quiere en tiempo récord[cite: 141].
+                </p>
+            </div>
+
+            <h3 style="color: #fff; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 30px;">1. ¿QUÉ VENDEMOS AQUÍ? (SOLUCIONES)</h3>
+
+            <div class="sales-grid">
+                <div class="concept-card" style="border-left: 4px solid var(--axis-teal);">
+                    <div class="concept-title" style="font-size: 22px;">APP DE CAMPO (Adiós Papel)</div>
+                    <p style="font-size: 13px;">Reemplazamos planillas de papel por una App en el celular del empleado.</p>
+                    <div class="script-bubble" style="font-size: 12px;">
+                        "Tus inspectores toman fotos, firman en la pantalla y usan el GPS. Todo llega a tu oficina al instante. Nada de transcribir papeles sucios."
+                    </div>
+                </div>
+                <div class="concept-card" style="border-left: 4px solid var(--axis-teal);">
+                    <div class="concept-title" style="font-size: 22px;">ROBOT ADMINISTRATIVO</div>
+                    <p style="font-size: 13px;">Un sistema que mueve archivos y envía alertas solo.</p>
+                    <div class="script-bubble" style="font-size: 12px;">
+                        "Cuando te llegue la factura del proveedor al correo, el robot la lee, la guarda en la carpeta correcta y avisa a contabilidad. Nadie toca nada."
+                    </div>
+                </div>
+                <div class="concept-card" style="border-left: 4px solid var(--axis-teal);">
+                    <div class="concept-title" style="font-size: 22px;">PORTAL DE APROBACIÓN</div>
+                    <p style="font-size: 13px;">Centralizar vistos buenos.</p>
+                    <div class="script-bubble" style="font-size: 12px;">
+                        "Tu gerente puede aprobar compras desde su celular con un botón, esté donde esté. Se acabó el 'no firmé porque no estaba en la oficina'."
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #fff; border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 50px; margin-bottom: 30px;">2. MATRIZ DE OPORTUNIDAD: ¿A QUIÉN ATACAR?</h3>
+            <p style="color: #aaa; margin-bottom: 20px;">Busca estos cargos en LinkedIn y diles esto:</p>
+
+            <div style="background: #111; padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 3px solid #ff5555;">
+                <h4 style="margin: 0; color: #fff;">🎯 GERENTE DE RRHH / TALENTO</h4>
+                <p style="font-size: 13px; color: #888; margin: 5px 0 15px 0;">Suelen tener mucho caos de documentos.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <span class="client-says">EL DOLOR:</span>
+                        <p style="font-size: 13px;">"Pierdo tiempo persiguiendo empleados para que firmen sus vacaciones o contratos."</p>
+                    </div>
+                    <div>
+                        <span class="you-offer">TU OFERTA:</span>
+                        <p style="font-size: 13px;">"Implementemos un <strong>Portal del Empleado</strong>. Ellos piden vacaciones desde su celular y tú apruebas con un clic."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #111; padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 3px solid #F2C811;">
+                <h4 style="margin: 0; color: #fff;">🎯 GERENTE DE OPERACIONES / LOGÍSTICA</h4>
+                <p style="font-size: 13px; color: #888; margin: 5px 0 15px 0;">Suelen usar Excel para cosas críticas (peligroso).</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <span class="client-says">EL DOLOR:</span>
+                        <p style="font-size: 13px;">"No sé cuánto inventario real tengo hasta que alguien cuenta manual a fin de mes."</p>
+                    </div>
+                    <div>
+                        <span class="you-offer">TU OFERTA:</span>
+                        <p style="font-size: 13px;">"Creemos una <strong>App de Inventario</strong>. Cada vez que sale una caja, se escanea con el celular y tu stock se actualiza en vivo."</p>
+                    </div>
+                </div>
+            </div>
+
+             <div style="background: #111; padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 3px solid #00e5ff;">
+                <h4 style="margin: 0; color: #fff;">🎯 GERENTE COMERCIAL / VENTAS</h4>
+                <p style="font-size: 13px; color: #888; margin: 5px 0 15px 0;">Sus vendedores odian llenar reportes.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <span class="client-says">EL DOLOR:</span>
+                        <p style="font-size: 13px;">"Mis vendedores reportan por WhatsApp y luego tengo que pasarlo a Excel."</p>
+                    </div>
+                    <div>
+                        <span class="you-offer">TU OFERTA:</span>
+                        <p style="font-size: 13px;">"Te hago un <strong>CRM Ligero</strong> en el celular. Registran la visita en 10 segundos con dictado por voz y listo."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; background: #111; padding: 20px; border-radius: 8px;">
+                <h4 style="color: #fff;"><i class="fa-solid fa-shield-halved"></i> MANEJO DE OBJECIONES (AXIS)</h4>
+                
+                <div style="margin-bottom: 15px;">
+                    <p style="color: #ff5555; font-weight: bold; font-size: 14px;">CLIENTE: "¿Esto es seguro? Mis datos son delicados."</p>
+                    <div class="script-bubble">
+                        "Es la opción más segura del mercado. No usamos servidores extraños. [cite_start]Todo vive dentro de tu propia nube de Microsoft 365, protegido por las mismas claves que usas para tu correo corporativo[cite: 223]."
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <p style="color: #ff5555; font-weight: bold; font-size: 14px;">CLIENTE: "Tengo un equipo de sistemas, ellos pueden hacerlo."</p>
+                    <div class="script-bubble">
+                        "Seguro que sí, pero ¿tienen tiempo? Usualmente sistemas tiene una cola de espera de 6 meses. [cite_start]Nosotros podemos hacerte este 'Quick Win' en 3 semanas para que tú soluciones tu problema YA, sin distraerlos a ellos[cite: 220]."
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer style="padding: 50px 20px; text-align: center; background: #080808; border-top: 1px solid #333;">
+        <h2 style="font-size: 24px; color: #fff; margin-bottom: 20px;">RESUMEN FINAL PARA EL VENDEDOR</h2>
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <div style="background: #111; padding: 20px; max-width: 300px; border: 1px solid var(--b64-purple);">
+                <strong style="color: var(--b64-purple);">SI NECESITAN MANOS...</strong>
+                <p style="font-size: 14px; color: #aaa;">Vende BASE 64.<br>Velocidad, garantía de reemplazo y cero carga administrativa.</p>
+            </div>
+            <div style="background: #111; padding: 20px; max-width: 300px; border: 1px solid var(--axis-teal);">
+                <strong style="color: var(--axis-teal);">SI NECESITAN RESULTADOS...</strong>
+                <p style="font-size: 14px; color: #aaa;">Vende AXIS.<br>Automatización, aplicaciones rápidas y adiós al Excel/Papel.</p>
+            </div>
+        </div>
+        <p class="mono" style="color: #555; font-size: 12px; margin-top: 40px;">DOCUMENTO DE USO INTERNO - BASE 64 & AXIS 2025</p>
+    </footer>
+
+</body>
+</html>
